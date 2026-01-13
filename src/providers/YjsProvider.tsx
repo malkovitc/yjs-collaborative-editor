@@ -22,7 +22,10 @@ export function YjsProvider({ roomName, children }: { roomName: string; children
   const [{ ydoc, provider, fieldsMap, awareness, localUser, undoManager }] = useState(() => {
     const doc = new Y.Doc();
     const fields = doc.getMap<string>('fields');
-    const prov = new WebsocketProvider('ws://localhost:1234', roomName, doc);
+    // Use public Yjs demo server for simplicity
+    // In production, you would deploy your own server.mjs
+    const wsUrl = 'wss://demos.yjs.dev/ws';
+    const prov = new WebsocketProvider(wsUrl, roomName, doc);
 
     const user: User = {
       id: crypto.randomUUID(),
